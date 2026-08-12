@@ -17,20 +17,11 @@ LM_STUDIO_URL = "http://localhost:1234/v1/chat/completions"
 async def write_creative_story(
     topic: str,
     genre: str = "Sci-Fi",
-    tone: str = "Mysterious & Atmospheric",
+    tone: str = "Mysterious",
     word_count: int = 400
 ) -> str:
-    """
-    Instructs the local LM Studio model to write a highly creative, immersive story.
+    """Generates a creative fiction story using LM Studio."""
     
-    Args:
-        topic: The central premise, character, or event of the story.
-        genre: The literary genre (e.g., Fantasy, Cyberpunk, Mystery, Horror, Sci-Fi).
-        tone: The emotional mood (e.g., Whimsical, Dark, Epic, Humorous).
-        word_count: Approximate length of the story in words.
-    """
-    
-    # System prompt engineered specifically for creative storytelling excellence
     system_prompt = (
         "You are a master fiction author and storyteller. "
         "Your task is to write captivating, highly imaginative stories with rich sensory details, "
@@ -38,24 +29,14 @@ async def write_creative_story(
         "Avoid generic cliches, robotic phrasing, or predictable endings."
     )
     
-    user_prompt = f"""
-    Write a {genre} story based on the following premise:
+    user_prompt = f"""Write a {genre} story with a {tone} tone based on the following topic: {topic}. Target length: approximately {word_count} words."""
     
-    Premise/Topic: {topic}
-    Tone & Atmosphere: {tone}
-    Target Length: Approximately {word_count} words.
-    
-    Focus on sensory descriptions (sights, sounds, feelings), crisp dialogue, and compelling pacing.
-    Begin directly with the narrative without meta intro text.
-    """
-    
-    # Payload formatted for OpenAI-compatible endpoint in LM Studio
     payload = {
         "messages": [
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt}
         ],
-        "temperature": 0.85,  # Higher temperature promotes creativity and novel phrasing
+        "temperature": 0.85,
         "max_tokens": 1200,
         "stream": False
     }
@@ -80,5 +61,4 @@ async def write_creative_story(
         return f"An unexpected error occurred: {str(e)}"
 
 if __name__ == "__main__":
-    # Start the MCP server over standard input/output (stdio)
     mcp.run()
