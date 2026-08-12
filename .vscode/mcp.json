@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "creative-storyteller": {
+      "command": "/Users/sai/Desktop/creative-story-mcp/venv/bin/python",
+      "args": [
+        "/Users/sai/Desktop/creative-story-mcp/server.py"
+      ]
+    }
+  }
+}
